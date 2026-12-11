@@ -115,7 +115,7 @@ div#archive {
 }
 /* 侧边栏个人信息卡片背景图（与站点主背景同源，加深遮罩保证浅色文字可读） */
 #aside-content > .card-widget.card-info {
-  background: linear-gradient(rgba(14, 30, 45, .62), rgba(14, 30, 45, .72)), url('/img/card-info-bg.jpg') no-repeat center center !important;
+  background: linear-gradient(rgba(14, 30, 45, .28), rgba(14, 30, 45, .38)), url('/img/lxh-card.jpg') no-repeat center center !important;
   background-size: cover !important;
   box-shadow: 0 0 5px rgb(66, 68, 68);
   position: relative;
@@ -143,7 +143,7 @@ div#archive {
 
 /* 黑夜模式：压暗同源背景，保持与站点夜色一致 */
 [data-theme="dark"] #aside-content > .card-widget.card-info {
-  background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .68)), url('/img/card-info-bg.jpg') no-repeat center center !important;
+  background: linear-gradient(rgba(0, 0, 0, .72), rgba(0, 0, 0, .82)), url('/img/lxh-card.jpg') no-repeat center center !important;
 }
 
 /* 个人信息Follow me按钮 */
@@ -352,7 +352,7 @@ h1::before, h2::before, h3::before, h4::before, h5::before, h6::before {
 /* 3. 全局应用 (英文优先 Maple Mono，中文匹配霞鹜文楷) */
 body, p, span, a, div, h1, h2, h3, h4, h5, h6, #nav, #site-title, #site-subtitle, .post-content, #article-container, .card-widget, #footer-wrap {
   font-family: 'Maple Mono', 'LXGW WenKai Screen', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
-  font-weight: 500 !important; 
+  font-weight: 400 !important;
 }
 
 /* 4. 针对标题加粗，保持层级感 */
@@ -370,10 +370,22 @@ code, pre, kbd, samp, .highlight, .highlight pre, .highlight span, figure.highli
 /* =========================================
    🚨 终极保护：拯救被挤没的 KaTeX 公式
    ========================================= */
+/* 数字 + 方括号 + 逗号用正文同款 Maple Mono（等宽、与正文协调），
+   其余希腊字母/运算符仍由 KaTeX_Math 渲染，公式不缺字形。
+   size-adjust 压回 KaTeX 原宽度，避免数字过宽显得松散。 */
+@font-face {
+  font-family: 'LXH Katex Num';
+  src: url('/font/MapleMono.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 84%;
+  unicode-range: U+0030-0039, U+002E, U+002C, U+005B, U+005D, U+2212;
+}
 #article-container .katex,
 #article-container .katex * {
-  font-family: 'KaTeX_Math', 'KaTeX_Main', 'Times New Roman', serif !important;
-  font-weight: normal !important; 
+  font-family: 'LXH Katex Num', 'KaTeX_Math', 'KaTeX_Main', 'Times New Roman', serif !important;
+  font-weight: normal !important;
   letter-spacing: 0 !important; /* 绝对不能加字间距，否则公式会隐形 */
 }
 
@@ -900,13 +912,15 @@ code, pre, kbd, samp, .highlight, .highlight pre, .highlight span, figure.highli
   vertical-align: middle;
   transition: transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease;
 }
+/* 自定义CSS按钮图标 → 罗小黑彩色 ico（去掉 mask，改用彩色 PNG，稍微放大） */
 #lemon-beauty-toggle .lemon-beauty-icon {
   display: block;
-  width: 19px;
-  height: 19px;
-  background: currentColor;
-  -webkit-mask: url('/img/icons/nav-palette.svg') center / contain no-repeat;
-  mask: url('/img/icons/nav-palette.svg') center / contain no-repeat;
+  width: 22px !important;
+  height: 22px !important;
+  background: url('/img/icons/toggle-lxh.png') center center / cover no-repeat !important;
+  border-radius: 50% !important;
+  -webkit-mask: none !important;
+  mask: none !important;
 }
 #lemon-beauty-toggle + #search-button { padding-left: 8px !important; }
 #lemon-beauty-toggle:hover,
@@ -1157,3 +1171,202 @@ i.sci-github    { background-image: url('/img/icons/social-github.svg') !importa
 .card-info-social-icons a.social-icon i[class*="sci-"] {
   filter: drop-shadow(0 0 2px rgba(255, 255, 255, .35)) !important;
 }
+
+/* ==========================================
+   罗小黑主题配色覆盖（森林绿 + 治愈青）
+   ========================================== */
+:root {
+  --lxh-green: #4a8c6f;
+  --lxh-green-deep: #2f6b54;
+  --lxh-mint: #7fc9a8;
+  --lxh-cream: #eef4e9;
+}
+
+/* 主题色：链接/强调色从青蓝改为森林绿 */
+a, .post-meta a, #aside-content a, .card-tag-cloud a,
+#post-toc a, .tag-share a, .page-number:hover, .extend a {
+  color: var(--lxh-green) !important;
+}
+a:hover { color: var(--lxh-green-deep) !important; }
+
+/* 选中文本 */
+::selection { background: var(--lxh-mint) !important; color: #fff !important; }
+
+/* 导航栏博客名悬停：保留 #26a69a 青绿 + 白房子（基础 ::after 已含 SVG）
+   注意：绝不能用 background 简写覆盖，否则会把 background-image 白房子冲掉 */
+/* 悬停时头像让位给白房子，避免青绿块上出现多余圆点 */
+#nav #blog-info > a.nav-site-title:hover::before { opacity: 0 !important; }
+
+/* Follow me 按钮 */
+#aside-content > .card-widget.card-info > #card-info-btn { background-color: var(--lxh-green) !important; }
+
+/* 标签云/分类/归档小圆点 */
+.card-tag-cloud a:hover, .category-lists a:hover { color: var(--lxh-green-deep) !important; }
+
+/* 阅读进度条：森林绿渐变 */
+.pace .pace-progress { background: linear-gradient(to right, #7fc9a8, #2f6b54) !important; }
+
+/* 阅读模式浅色背景：改成治愈奶油绿 */
+.read-mode #aside-content .card-widget,
+.read-mode div#post { background: var(--lxh-cream) !important; }
+
+/* 卡片边框：浅绿描边 */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+div#post, div#page, div#archive {
+  border: 1px solid rgba(74, 140, 111, .25) !important;
+}
+
+/* 暗色模式主题色微调 */
+[data-theme="dark"] a,
+[data-theme="dark"] .post-meta a { color: var(--lxh-mint) !important; }
+
+/* ==========================================
+   罗小黑日夜背景图（参考 meta-code 教程的标准写法）
+   日间：油菜花田 / 夜间：大寒雪景
+   ========================================== */
+/* 夜间背景层与头图统一用大寒1餐厅图；attachment:fixed 防止滚动时与头图错位 */
+[data-theme='dark'] #web_bg {
+  background-image: url('/img/lxh-top-night.jpg') !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+/* 夜间头图用大寒1餐厅图 */
+[data-theme='dark'] #page-header.full_page {
+  background-image: url('/img/lxh-top-night.jpg') !important;
+}
+
+/* ==========================================
+   顶栏（参考 fomal.cc）：顶部透明融入头图，滚动后实心
+   ========================================== */
+/* 顶部未滚动：完全透明，文字白色 + 阴影（亮色油菜花田背景可读） */
+#page-header.full_page:not(.nav-fixed) #nav {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+}
+#page-header.full_page:not(.nav-fixed) #nav a,
+#page-header.full_page:not(.nav-fixed) #nav .site-page,
+#page-header.full_page:not(.nav-fixed) #nav #blog-info,
+#page-header.full_page:not(.nav-fixed) #nav #blog-info a {
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .55), 0 0 8px rgba(0, 0, 0, .3) !important;
+}
+/* 顶部透明时保留罗小黑彩色图标原样，仅加柔和描边阴影提升亮背景对比 */
+#page-header.full_page:not(.nav-fixed) #nav .menus_item > a.site-page > i[class*="nci-"] {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, .9)) drop-shadow(0 1px 3px rgba(0, 0, 0, .45)) !important;
+}
+/* 滚动后（常驻）：实心，日白夜深 */
+#page-header.nav-fixed #nav {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .1) !important;
+}
+[data-theme='dark'] #page-header.nav-fixed #nav {
+  background: #1e1e1e !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .35) !important;
+}
+/* 非首页（文章/归档等无 full_page）：顶栏始终实心 */
+#page-header:not(.full_page) #nav {
+  background: #ffffff !important;
+}
+[data-theme='dark'] #page-header:not(.full_page) #nav {
+  background: #1e1e1e !important;
+}
+/* 实心态文字恢复深色 */
+#page-header.nav-fixed #nav a,
+#page-header.nav-fixed #nav .site-page,
+#page-header:not(.full_page) #nav a,
+#page-header:not(.full_page) #nav .site-page {
+  color: #333 !important;
+  text-shadow: none !important;
+}
+[data-theme='dark'] #page-header.nav-fixed #nav a,
+[data-theme='dark'] #page-header.nav-fixed #nav .site-page,
+[data-theme='dark'] #page-header:not(.full_page) #nav a,
+[data-theme='dark'] #page-header:not(.full_page) #nav .site-page {
+  color: #ddd !important;
+}
+
+/* 去掉菜单悬停/激活时图标下方的蓝色横杠（主题默认 a::after 指示条） */
+#nav .menus_items .menus_item > a.site-page::after,
+#nav .menus_items .menus_item > a.site-page::before {
+  display: none !important;
+}
+
+/* 菜单图标：隐藏原 nci 字体图标，用罗小黑 png 顶替（放大到 24px） */
+#nav .menus_items .menus_item > a.site-page > i[class*="nci-"] {
+  font-size: 0 !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin-right: 6px !important;
+}
+#nav .menus_items .menus_item:has(a[href="/"]) > a > i { background-image: url('/img/icons/nav-lxh-home.png') !important; }
+#nav .menus_items .menus_item:has(a[href="/archives/"]) > a > i { background-image: url('/img/icons/nav-lxh-archive.png') !important; }
+#nav .menus_items .menus_item:has(a[href="/tags/"]) > a > i { background-image: url('/img/icons/nav-lxh-tags.png') !important; }
+#nav .menus_items .menus_item:has(a[href="/categories/"]) > a > i { background-image: url('/img/icons/nav-lxh-category.png') !important; }
+#nav .menus_items .menus_item:has(a[href="/link/"]) > a > i { background-image: url('/img/icons/nav-lxh-link.png') !important; }
+#nav .menus_items .menus_item:has(a[href="/about/"]) > a > i { background-image: url('/img/icons/nav-lxh-about.png') !important; }
+
+/* ==========================================
+   博客名前加罗小黑头像（圆形，适配顶栏）
+   ========================================== */
+#nav #blog-info > a.nav-site-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+/* 博客名整体左移，收紧 nav 默认左内边距带来的空隙 */
+#nav #blog-info { margin-left: -8px !important; }
+@media (max-width: 768px) { #nav #blog-info { margin-left: -4px !important; } }
+#nav #blog-info > a.nav-site-title::before {
+  content: '' !important;
+  flex: 0 0 auto !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  background: url('/img/lxh-avatar.png') center center / cover no-repeat !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 1px 5px rgba(0, 0, 0, .35) !important;
+  transition: transform .22s ease !important;
+}
+#nav #blog-info > a.nav-site-title:hover::before { transform: scale(1.1) rotate(-8deg) !important; }
+/* 顶部透明时头像白环更明显 */
+#page-header.full_page:not(.nav-fixed) #nav #blog-info > a.nav-site-title::before {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .95), 0 1px 6px rgba(0, 0, 0, .5) !important;
+}
+
+/* ==========================================
+   文章页顶栏：隐藏主题自带文章标题，避免与头像+博客名冲突
+   ========================================== */
+#nav #blog-info .nav-page-title { display: none !important; }
+
+/* ==========================================
+   侧栏卡片标题图标 → 罗小黑风格
+   ========================================== */
+.card-categories .item-headline i.fa-folder-open,
+.card-tags .item-headline i.fa-tags,
+.card-archives .item-headline i.fa-archive,
+.card-webinfo .item-headline i.fa-chart-line,
+.card-announcement .item-headline i.fa-bullhorn {
+  font-size: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin-right: 6px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+}
+.card-categories .item-headline i.fa-folder-open  { background-image: url('/img/icons/nav-lxh-category.png') !important; }
+.card-tags .item-headline i.fa-tags               { background-image: url('/img/icons/nav-lxh-tags.png') !important; }
+.card-archives .item-headline i.fa-archive        { background-image: url('/img/icons/nav-lxh-archive.png') !important; }
+.card-webinfo .item-headline i.fa-chart-line      { background-image: url('/img/icons/nav-lxh-home.png') !important; }
+.card-announcement .item-headline i.fa-bullhorn   { background-image: url('/img/icons/nav-lxh-link.png') !important; }
