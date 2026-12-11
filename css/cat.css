@@ -21,7 +21,8 @@ body::-webkit-scrollbar {
     right: 32px;
     background-repeat: no-repeat;
     background-size: contain;
-    transform: translateX(50%);
+    /* 水平：缺口中心对准红绳；垂直：绳尾正好搭在缺口里（浏览器实测） */
+    transform: translate(calc(50% - 3px), -9px);
     cursor: pointer;
     font-family: tzy;
     font-weight: 600;
